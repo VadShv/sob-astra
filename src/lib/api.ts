@@ -575,6 +575,103 @@ export const appApi = {
     const { data } = await apiClient.get(`/api/interview/candidate/${id}/list`);
     return data;
   },
+
+  async getCandidateScorecards(candidateId: string): Promise<{
+    items: Array<{
+      id: string;
+      interviewId: string;
+      vacancyTitle: string;
+      templateName: string;
+      overallScore?: number;
+      submittedAt: string;
+      submittedBy: string;
+      sections: Array<{
+        name: string;
+        score?: number;
+        comment?: string;
+      }>;
+    }>;
+  }> {
+    const { data } = await apiClient.get(`/api/candidate/${candidateId}/scorecards`);
+    return data;
+  },
+
+  async getCandidateConversations(candidateId: string): Promise<{
+    items: Array<{
+      id: string;
+      vacancyTitle: string;
+      lastMessageAt: string;
+      lastMessage: string;
+      unreadCount: number;
+    }>;
+  }> {
+    const { data } = await apiClient.get(`/api/candidate/${candidateId}/conversations`);
+    return data;
+  },
+
+  async getVacancyTeam(vacancyId: string): Promise<{
+    items: Array<{
+      userId: string;
+      fullName: string;
+      email: string;
+      role: string;
+      avatarUrl?: string;
+    }>;
+  }> {
+    const { data } = await apiClient.get(`/api/vacancy/${vacancyId}/team`);
+    return data;
+  },
+
+  async addVacancyTeamMember(vacancyId: string, userId: string): Promise<void> {
+    await apiClient.post(`/api/vacancy/${vacancyId}/team`, { userId });
+  },
+
+  async removeVacancyTeamMember(vacancyId: string, userId: string): Promise<void> {
+    await apiClient.delete(`/api/vacancy/${vacancyId}/team/${userId}`);
+  },
+
+  async getSsoSettings(): Promise<{
+    enabled: boolean;
+    provider: string;
+    entityId: string;
+    entryPoint: string;
+    cert: string;
+    autoCreateUsers: boolean;
+  }> {
+    const { data } = await apiClient.get("/api/settings/sso");
+    return data;
+  },
+  async updateSsoSettings(payload: Record<string, unknown>): Promise<void> {
+    await apiClient.put("/api/settings/sso", payload);
+  },
+
+  async getLocalizationSettings(): Promise<{
+    locale: string;
+    timezone: string;
+    dateFormat: string;
+    timeFormat: string;
+    firstDayOfWeek: number;
+  }> {
+    const { data } = await apiClient.get("/api/settings/localization");
+    return data;
+  },
+  async updateLocalizationSettings(payload: Record<string, unknown>): Promise<void> {
+    await apiClient.put("/api/settings/localization", payload);
+  },
+
+  async getBrandingSettings(): Promise<{
+    logoUrl?: string;
+    primaryColor: string;
+    companyName: string;
+    customDomain?: string;
+    hideSobessoBranding: boolean;
+  }> {
+    const { data } = await apiClient.get("/api/settings/branding");
+    return data;
+  },
+  async updateBrandingSettings(payload: Record<string, unknown>): Promise<void> {
+    await apiClient.put("/api/settings/branding", payload);
+  },
   async getColdSearches(): Promise<{ items: ColdSearch[] }> {
     const { data } = await apiClient.get("/api/cold-search/searches");
     return data;

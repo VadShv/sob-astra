@@ -52,6 +52,9 @@ const SECTIONS: SettingsSection[] = [
       { label: "Воронки талантов", desc: "Пулы кандидатов" },
       { label: "GDPR", desc: "Экспорт и удаление данных кандидатов" },
       { label: "Реферальная программа", desc: "Бонусы за рекомендации сотрудников" },
+      { label: "SSO", desc: "Единый вход через SAML" },
+      { label: "Локализация", desc: "Язык, часовой пояс, форматы дат" },
+      { label: "Брендинг", desc: "Логотип, цвета, домен" },
     ],
   },
   {
@@ -108,6 +111,9 @@ export function SettingsLayout({
                       "GDPR": "/settings/gdpr",
                       "Реферальная программа": "/settings/referral",
                       "Интеграции": "/settings/integrations",
+                      "SSO": "/settings/sso",
+                      "Локализация": "/settings/localization",
+                      "Брендинг": "/settings/branding",
                     }[item.label] || "/settings"
                   }
                 >
